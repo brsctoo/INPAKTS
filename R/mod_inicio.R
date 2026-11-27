@@ -62,7 +62,7 @@ mod_inicio_ui <- function(id) {
           width = "250px",
           maxDate = as.Date(max(
             dados_sinasc_intervencao$data_variable
-          )) - months(5),
+          )) - lubridate::period(months = 5),
           minDate = "2015-05-01",
           #minDate = min(as.Date(
           #  dados_sinasc_intervencao$data_variable

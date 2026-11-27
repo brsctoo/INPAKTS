@@ -22,7 +22,7 @@ mod_testando_ui <- function(id){
                                      language = 'pt-BR',
                                      value = c("2019-02-01","2020-10-01"),
                                      width = "250px",
-                                     maxDate = as.Date(max(dados_sinasc_intervencao$data_variable))-months(5),
+                                     maxDate = as.Date(max(dados_sinasc_intervencao$data_variable))- lubridate::period(months = 5),
                                      minDate = min(as.Date(dados_sinasc_intervencao$data_variable)),
                                      view = "months", #editing what the popup calendar shows when it opens
                                      minView = "months", #making it not possible to go down to a "days" view and pick the wrong date

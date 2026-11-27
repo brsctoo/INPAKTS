@@ -62,7 +62,7 @@ return_ts <-  function(data_prep,date_var,inicio=c(ano,sem),tipo="mensal") {
       summarize(n = n())
 
     st <- data.frame(DATA=seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),
-                                                                  to = as.Date(max(dados_sinasc_intervencao$data_variable))-months(1),
+                                                                  to = as.Date(max(dados_sinasc_intervencao$data_variable))- lubridate::period(months = 1),
                                                                   by = "1 month")) %>%
       dplyr::left_join(st1,by = "DATA")
 
@@ -94,7 +94,7 @@ sinasc_modelo.ajustado <- function(dados,
                                    intervention2 = "2021-03-01"){
   n <- c()
   st <- data.frame(DATA=seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),
-                                 to = as.Date(max(dados_sinasc_intervencao$data_variable))-months(1),
+                                 to = as.Date(max(dados_sinasc_intervencao$data_variable))- lubridate::period(months = 1),
                                  by = "1 month"))
   n <- nrow(st)
   if(is.na(intervention2)){

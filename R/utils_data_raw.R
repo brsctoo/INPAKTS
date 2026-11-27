@@ -273,7 +273,7 @@ data_prep_geo <- function(
   # Sequência de meses candidatos a ponto de intervenção
   datas <- seq.Date(
     from = as.Date(data_primeira_intervencao),
-    to   = as.Date(max(data_prep$data_variable)) - months(1),
+    to   = as.Date(max(data_prep$data_variable)) - lubridate::period(months = 1),
     by   = "1 month"
   )
 

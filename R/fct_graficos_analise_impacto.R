@@ -46,7 +46,7 @@ grafico_analise_impacto <- function(dados,
   }
 
   st <- data.frame(DATA=seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),
-                                 to = as.Date(max(dados_sinasc_intervencao$data_variable))-months(1),
+                                 to = as.Date(max(dados_sinasc_intervencao$data_variable))- lubridate::period(months = 1),
                                  by = "1 month"))
   n <- nrow(st)
 
@@ -76,7 +76,7 @@ grafico_analise_impacto <- function(dados,
     fit_lm <- lm(dados1~x)
 
     data <- seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),
-                     to = as.Date(max(dados_sinasc_intervencao$data_variable)) + months(n_previsoes-1),
+                     to = as.Date(max(dados_sinasc_intervencao$data_variable)) + lubridate::period(months = n_previsoes-1),
                      by = "1 month")
 
     dados11 <- data.frame(data= data,dados = c(dados[1:n],rep(NA,n_previsoes)))
@@ -173,7 +173,7 @@ grafico_analise_impacto <- function(dados,
       #   #A reta permanece fixa em relação ao eixo y:
       #   y = range(dados),
       #   #Data da intervenção
-      #   x = as.Date(max(dados_sinasc_intervencao$data_variable)-months(1)),
+      #   x = as.Date(max(dados_sinasc_intervencao$data_variable)- months(1)),
       #   type = "scatter",
       #   line = list(
       #     color = "black"
@@ -215,7 +215,7 @@ grafico_analise_impacto <- function(dados,
     fit_lm <- lm(dados1~x)
 
     data <- seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),
-                     to = as.Date(max(dados_sinasc_intervencao$data_variable)) + months(n_previsoes-1),
+                     to = as.Date(max(dados_sinasc_intervencao$data_variable)) + lubridate::period(months = n_previsoes-1),
                      by = "1 month")
 
     dados11 <- data.frame(data= data,dados = c(dados[1:n],rep(NA,n_previsoes)))
@@ -320,7 +320,7 @@ grafico_analise_impacto <- function(dados,
       #   #A reta permanece fixa em relação ao eixo y:
       #   y = range(dados),
       #   #Data da intervenção
-      #   x = as.Date(max(dados_sinasc_intervencao$data_variable)-months(1)),
+      #   x = as.Date(max(dados_sinasc_intervencao$data_variable)- months(1)),
       #   type = "scatter",
       #   line = list(
       #     color = "black"
@@ -400,7 +400,7 @@ grafico_analise_impacto_sexo <- function(dados,
   }
 
   st <- data.frame(DATA=seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),
-                                 to = as.Date(max(dados_sinasc_intervencao$data_variable))-months(1),
+                                 to = as.Date(max(dados_sinasc_intervencao$data_variable))- lubridate::period(months = 1),
                                  by = "1 month"))
   n <- nrow(st)
   if(is.na(intervention2)){
@@ -425,7 +425,7 @@ grafico_analise_impacto_sexo <- function(dados,
     fit_lm_f <- lm(feminino_st1~x)
     #
 
-    data <- seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),to = as.Date(max(dados_sinasc_intervencao$data_variable))-months(1),
+    data <- seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),to = as.Date(max(dados_sinasc_intervencao$data_variable))- lubridate::period(months = 1),
                      by = "1 month")
 
     dados1 <- data.frame(data= data, dados_m = masculino_st, dados_f = feminino_st)
@@ -598,7 +598,7 @@ grafico_analise_impacto_sexo <- function(dados,
     fit_lm_f <- lm(feminino_st1~x)
 
 
-    data <- seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),to = as.Date(max(dados_sinasc_intervencao$data_variable))-months(1),
+    data <- seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),to = as.Date(max(dados_sinasc_intervencao$data_variable))- lubridate::period(months = 1),
                      by = "1 month")
 
     dados1 <- data.frame(data= data, dados_m = masculino_st, dados_f = feminino_st)
@@ -816,7 +816,7 @@ grafico_analise_impacto_idade <- function(dados,
 
 
   st <- data.frame(DATA=seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),
-                                 to = as.Date(max(dados_sinasc_intervencao$data_variable))-months(1),
+                                 to = as.Date(max(dados_sinasc_intervencao$data_variable))- lubridate::period(months = 1),
                                  by = "1 month"))
   n <- nrow(st)
 
@@ -854,7 +854,7 @@ grafico_analise_impacto_idade <- function(dados,
     fit_lm_aj <- lm(adulto_jovem_st1~x)
     fit_lm_a <- lm(adulto_st1~x)
 
-    data <- seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),to = as.Date(max(dados_sinasc_intervencao$data_variable))-months(1),
+    data <- seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),to = as.Date(max(dados_sinasc_intervencao$data_variable))- lubridate::period(months = 1),
                      by = "1 month")
 
     dados1 <- data.frame(data= data, dados_j = jovem_st, dados_aj = adulto_jovem_st,
@@ -1020,7 +1020,7 @@ grafico_analise_impacto_idade <- function(dados,
     fit_lm_aj <- lm(adulto_jovem_st1~x)
     fit_lm_a <- lm(adulto_st1~x)
 
-    data <- seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),to = as.Date(max(dados_sinasc_intervencao$data_variable))-months(1),
+    data <- seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),to = as.Date(max(dados_sinasc_intervencao$data_variable))- lubridate::period(months = 1),
                      by = "1 month")
 
     dados1 <- data.frame(data= data, dados_j = jovem_st, dados_aj = adulto_jovem_st,
@@ -1239,7 +1239,7 @@ grafico_analise_impacto_raca <- function(dados,
 
 
   st <- data.frame(DATA=seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),
-                                 to = as.Date(max(dados_sinasc_intervencao$data_variable))-months(1),
+                                 to = as.Date(max(dados_sinasc_intervencao$data_variable))- lubridate::period(months = 1),
                                  by = "1 month"))
   n <- nrow(st)
 
@@ -1273,7 +1273,7 @@ grafico_analise_impacto_raca <- function(dados,
     fit_lm_j <- lm(branca_st1~x)
     fit_lm_aj <- lm(nao_branca_st1~x)
 
-    data <- seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),to = as.Date(max(dados_sinasc_intervencao$data_variable))-months(1),
+    data <- seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),to = as.Date(max(dados_sinasc_intervencao$data_variable))- lubridate::period(months = 1),
                      by = "1 month")
 
     dados1 <- data.frame(data= data, dados_j = branca_st, dados_aj = nao_branca_st)
@@ -1402,7 +1402,7 @@ grafico_analise_impacto_raca <- function(dados,
     fit_lm_j <- lm(branca_st1~x)
     fit_lm_aj <- lm(nao_branca_st1~x)
 
-    data <- seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),to = as.Date(max(dados_sinasc_intervencao$data_variable))-months(1),
+    data <- seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),to = as.Date(max(dados_sinasc_intervencao$data_variable))- lubridate::period(months = 1),
                      by = "1 month")
 
     dados1 <- data.frame(data= data, dados_j = branca_st, dados_aj = nao_branca_st)
@@ -1574,7 +1574,7 @@ grafico_analise_impacto_tipo_mortalidade <- function(dados,
   }
 
   st <- data.frame(DATA=seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),
-                                 to = as.Date(max(dados_sinasc_intervencao$data_variable))-months(1),
+                                 to = as.Date(max(dados_sinasc_intervencao$data_variable))- lubridate::period(months = 1),
                                  by = "1 month"))
   n <- nrow(st)
 
@@ -1611,7 +1611,7 @@ grafico_analise_impacto_tipo_mortalidade <- function(dados,
     fit_lm_np <- lm(neonatal_precoce_st1~x)
     fit_lm_a <- lm(neonatal_tardia_st1~x)
 
-    data <- seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),to = as.Date(max(dados_sinasc_intervencao$data_variable))-months(1),
+    data <- seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),to = as.Date(max(dados_sinasc_intervencao$data_variable))- lubridate::period(months = 1),
                      by = "1 month")
 
     dados1 <- data.frame(data= data, dados_j = fetal_st, dados_aj = neonatal_precoce_st,
@@ -1777,7 +1777,7 @@ grafico_analise_impacto_tipo_mortalidade <- function(dados,
     fit_lm_np <- lm(neonatal_precoce_st1~x)
     fit_lm_a <- lm(neonatal_tardia_st1~x)
 
-    data <- seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),to = as.Date(max(dados_sinasc_intervencao$data_variable))-months(1),
+    data <- seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),to = as.Date(max(dados_sinasc_intervencao$data_variable))- lubridate::period(months = 1),
                      by = "1 month")
 
     dados1 <- data.frame(data= data, dados_j = fetal_st, dados_aj = neonatal_precoce_st,
@@ -1982,7 +1982,7 @@ grafico_analise_impacto_idade_sif_c <- function(dados,
   }
 
   st <- data.frame(DATA=seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),
-                                 to = as.Date(max(dados_sinasc_intervencao$data_variable))-months(1),
+                                 to = as.Date(max(dados_sinasc_intervencao$data_variable))- lubridate::period(months = 1),
                                  by = "1 month"))
   n <- nrow(st)
 
@@ -2020,7 +2020,7 @@ grafico_analise_impacto_idade_sif_c <- function(dados,
     fit_lm_aj <- lm(adulto_jovem_st1~x)
     fit_lm_a <- lm(adulto_st1~x)
 
-    data <- seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),to = as.Date(max(dados_sinasc_intervencao$data_variable))-months(1),
+    data <- seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),to = as.Date(max(dados_sinasc_intervencao$data_variable))- lubridate::period(months = 1),
                      by = "1 month")
 
     dados1 <- data.frame(data= data, dados_j = jovem_st, dados_aj = adulto_jovem_st,
@@ -2186,7 +2186,7 @@ grafico_analise_impacto_idade_sif_c <- function(dados,
     fit_lm_aj <- lm(adulto_jovem_st1~x)
     fit_lm_a <- lm(adulto_st1~x)
 
-    data <- seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),to = as.Date(max(dados_sinasc_intervencao$data_variable))-months(1),
+    data <- seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),to = as.Date(max(dados_sinasc_intervencao$data_variable))- lubridate::period(months = 1),
                      by = "1 month")
 
     dados1 <- data.frame(data= data, dados_j = jovem_st, dados_aj = adulto_jovem_st,

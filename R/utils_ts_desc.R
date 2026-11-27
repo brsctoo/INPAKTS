@@ -27,7 +27,7 @@
 # tem o mesmo tamanho que o calendário dos gráficos.
 meses_sinasc <- function() {
   seq.Date(from = as.Date(min(dados_sinasc_intervencao$data_variable)),
-           to   = as.Date(max(dados_sinasc_intervencao$data_variable)) - months(1),
+           to   = as.Date(max(dados_sinasc_intervencao$data_variable)) - lubridate::period(months = 1),
            by   = "1 month")
 }
 
