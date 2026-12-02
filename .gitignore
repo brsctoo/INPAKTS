@@ -10,4 +10,5 @@ inst/doc
 cache
 mod_intervencao_sinasc_teste
 mod_apresentacao.txt
-/docs/
+/docs/*
+!/docs/*.md
